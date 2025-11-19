@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>CycleUp - Home</title>
+
+    <link href="https://fonts.googleapis.com/css?family=Raleway:100,400,700" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Lora:400,700" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/custom.css}">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+
+<header class="text-center my-5">
+    <h1 class="site-heading text-faded">
+        <span class="site-heading-upper text-primary mb-3">Welcome to CycleUp</span>
+        <span class="site-heading-lower" th:text="${userName} + '\'s Dashboard'">User Dashboard</span>
+    </h1>
+    <p class="lead">Total Coins: <span th:text="${walletCoins}">0</span></p>
+</header>
+
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg" style="background-color: #d4e6e1;">
+    <div class="container">
+        <a class="navbar-brand fw-bold text-dark" href="#" th:text="'CycleUp - ' + ${userName}">CycleUp</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item px-2">
+                    <a class="btn btn-light" th:href="@{/booking-form(userId=${userId})}">Book Pickup</a>
+                </li>
+                <li class="nav-item px-2">
+                    <a class="btn btn-light" th:href="@{/bookings-list(userId=${userId})}">View My Bookings</a>
+                </li>
+                <li class="nav-item px-2">
+                    <a class="btn btn-light" th:href="@{/rewards(userId=${userId})}">Rewards</a>
+                </li>
+
+                <li class="nav-item px-2">
+                    <a class="btn btn-danger" th:href="@{/logout}">Logout</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+<section class="container py-5">
+    <div class="row g-4">
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-lg border-0 rounded-4">
+                <img th:src="@{/img/schedule.png}" class="card-img-top" alt="Pickup Illustration" style="height:300px; object-fit:cover;">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Schedule a Pickup</h5>
+                    <p class="card-text">Quickly schedule your next waste pickup and earn reward coins.</p>
+                    <a class="btn btn-success w-50" th:href="@{/booking-form(userId=${userId})}">Book Now</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-lg border-0 rounded-4">
+                <img th:src="@{/img/intro.png}" class="card-img-top" alt="View Bookings" style="height:300px; object-fit:cover;">
+                <div class="card-body text-center">
+                    <h5 class="card-title">My Bookings</h5>
+                    <p class="card-text">Check the status of all your bookings in one place.</p>
+                    <a class="btn btn-primary w-50" th:href="@{/bookings-list(userId=${userId})}">View Bookings</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="page-section cta bg-light py-5 my-4">
+    <div class="container text-center">
+        <h2 class="section-heading mb-3">
+            <span class="section-heading-upper">Our Promise</span>
+            <span class="section-heading-lower">To You</span>
+        </h2>
+        <p>CycleUp is dedicated to providing a seamless experience for managing your waste pickups while rewarding
+            your efforts. Your satisfaction and environmental contribution matter to us!</p>
+    </div>
+</section>
+
+
+<footer class="footer mt-auto text-center py-4" style="background-color: #d4e6e1; color: #333;">
+    <div class="container">
+        <p class="m-0">&copy; 2025 CycleUp. All rights reserved.</p>
+    </div>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script th:src="@{/js/scripts.js}"></script>
+
+</body>
+</html>

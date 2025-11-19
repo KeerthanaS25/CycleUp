@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Agent Dashboard - CycleUp</title>
+
+
+    <link href="https://fonts.googleapis.com/css?family=Raleway:100,400,700" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Lora:400,700" rel="stylesheet">
+
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+    <link rel="stylesheet" th:href="@{/css/custom.css}">
+
+
+    <script th:src="@{/js/agent.js}" defer></script>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg" style="background-color: #d4e6e1;">
+    <div class="container">
+        <a class="navbar-brand fw-bold text-dark" href="#">
+            CycleUp Agent Dashboard
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#agentNav"
+                aria-controls="agentNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="agentNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item px-2">
+                    <a class="btn btn-danger" th:href="@{/logout}">Logout</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+<main class="flex-fill py-5" style="background-color: #f9f9f5;">
+    <div class="container">
+
+
+        <div class="card shadow-lg border-0 rounded-4 mb-5">
+            <div class="card-body p-4" style="background-color: #f0f8f6;">
+                <h5 class="mb-3" style="color: #3d6b63;">Open Bookings</h5>
+                <table class="table align-middle text-center">
+                    <thead style="background-color: #f9e5b0; color: #4a4a4a;">
+                    <tr>
+                        <th>ID</th>
+                        <th>User</th>
+                        <th>Address</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Waste Type</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="booking : ${openBookings}">
+                        <td th:text="${booking.id}"></td>
+                        <td th:text="${booking.user.name}"></td>
+                        <td th:text="${booking.address}"></td>
+                        <td th:text="${booking.pickupDate}"></td>
+                        <td th:text="${booking.pickupTime}"></td>
+                        <td th:text="${booking.wasteType}"></td>
+                        <td>
+                            <form th:action="@{'/bookings/' + ${booking.id} + '/accept/' + ${agentId}}" method="post">
+                                <button type="submit" class="btn btn-sm btn-outline-primary">Accept</button>
+                            </form>
+
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card shadow-lg border-0 rounded-4">
+            <div class="card-body p-4" style="background-color: #f0f8f6;">
+                <h5 class="mb-3" style="color: #3d6b63;">My Assigned Bookings</h5>
+                <table class="table align-middle text-center">
+                    <thead style="background-color: #f9e5b0; color: #4a4a4a;">
+                    <tr>
+                        <th>ID</th>
+                        <th>User</th>
+                        <th>Address</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Waste Type</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="booking : ${bookings}">
+                        <td th:text="${booking.id}"></td>
+                        <td th:text="${booking.user.name}"></td>
+                        <td th:text="${booking.address}"></td>
+                        <td th:text="${booking.pickupDate}"></td>
+                        <td th:text="${booking.pickupTime}"></td>
+                        <td th:text="${booking.wasteType}"></td>
+                        <td>
+                                <span th:text="${booking.status}"
+                                      class="badge rounded-pill"
+                                      th:classappend="${booking.status == 'OPEN' ? 'bg-warning text-dark' : (booking.status == 'ACCEPTED' ? 'bg-info text-dark' : 'bg-success')}">
+                                </span>
+                        </td>
+                        <td>
+
+                            <form th:action="@{'/bookings/' + ${booking.id} + '/complete'}"
+                                  method="post"
+                                  th:if="${booking.status == 'ACCEPTED'}"
+                                  class="d-inline row g-1 align-items-center">
+
+                                <input type="hidden" name="agentId" th:value="${agentId}">
+
+                                <div class="col-auto">
+                                    <input type="number" step="0.1" name="weightKg" class="form-control form-control-sm" placeholder="Weight" required>
+                                </div>
+
+                                <div class="col-auto">
+                                    <input type="number" name="rewardPoints" class="form-control form-control-sm" placeholder="Reward Points" required>
+                                </div>
+
+                                <div class="col-auto">
+                                    <button type="submit" class="btn btn-sm btn-success">Complete</button>
+                                </div>
+                            </form>
+
+
+                            <span th:if="${booking.status != 'ACCEPTED'}" class="text-muted">—</span>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+
+<footer class="mt-auto text-center py-3" style="background-color: #d4e6e1; color: #333;">
+    <small>© 2025 CycleUp | Agent Panel</small>
+</footer>
+
+</body>
+</html>

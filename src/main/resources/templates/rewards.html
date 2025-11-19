@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>CycleUp - Rewards</title>
+    <!-- Google fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Raleway:100,400,700" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Lora:400,700" rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" th:href="@{/css/custom.css}">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+
+<header class="text-center my-5">
+    <h1 class="site-heading text-faded">
+        <span class="site-heading-upper text-primary mb-3">Your Rewards</span>
+        <span class="site-heading-lower">Coins: <span th:text="${walletCoins}">0</span></span>
+    </h1>
+    <p class="lead">Redeem vouchers and enjoy exciting offers!</p>
+</header>
+
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand fw-bold text-dark" th:href="@{/home(userId=${userId})}">CycleUp</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item px-2">
+                    <a class="btn btn-light" th:href="@{/booking-form(userId=${userId})}">Book Pickup</a>
+                </li>
+                <li class="nav-item px-2">
+                    <a class="btn btn-light" th:href="@{/bookings-list(userId=${userId})}">My Bookings</a>
+                </li>
+                <li class="nav-item px-2">
+                    <a class="btn btn-light" th:href="@{/rewards(userId=${userId})}">Rewards</a>
+                </li>
+                <li class="nav-item px-2">
+                    <a class="btn btn-danger" th:href="@{/logout}">Logout</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+<section class="container py-5">
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        <div class="col" th:each="voucher : ${vouchers}">
+            <div class="card shadow-lg border-0 rounded-4">
+                <img th:src="@{/img/voucher.jpg}" class="card-img-top" alt="Voucher Image" style="height:200px; object-fit:cover;">
+                <div class="card-body text-center">
+                    <h5 class="card-title" th:text="${voucher.name}">Voucher Name</h5>
+                    <p class="card-text" th:text="${voucher.description}">Voucher Description</p>
+                    <p class="card-text"><strong>Cost:</strong> <span th:text="${voucher.cost}">100</span> Coins</p>
+                    <form th:action="@{/redeem-voucher}" method="post">
+                        <input type="hidden" name="userId" th:value="${userId}">
+                        <input type="hidden" name="voucherId" th:value="${voucher.id}">
+                        <button class="btn btn-success w-75 mt-2"
+                                th:disabled="${walletCoins < voucher.cost}">
+                            Redeem
+                        </button>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div th:if="${#lists.isEmpty(vouchers)}" class="mt-4 text-center">
+        <p>No vouchers available at the moment. Check back later!</p>
+    </div>
+</section>
+
+
+<footer class="footer mt-auto text-center py-4">
+    <div class="container">
+        <p class="m-0">&copy; 2025 CycleUp. All rights reserved.</p>
+    </div>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script th:src="@{/js/scripts.js}"></script>
+
+</body>
+</html>

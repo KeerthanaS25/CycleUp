@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>CycleUp - Book a Pickup</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/custom.css}">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+
+<header class="text-center my-5">
+    <h1 class="site-heading">
+        <span class="site-heading-upper text-primary mb-3">CycleUp</span>
+        <span class="site-heading-lower">Book a Pickup</span>
+    </h1>
+</header>
+
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand fw-bold" th:href="@{/home(userId=${userId})}">Home</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item px-2"><a class="nav-link" th:href="@{/bookings-list(userId=${userId})}">My Bookings</a></li>
+                <li class="nav-item px-2"><a class="nav-link" th:href="@{/home(userId=${userId})}">Home</a></li>
+                <li class="nav-item px-2"><a class="nav-link" th:href="@{/rewards(userId=${userId})}">Rewards</a></li>
+                <li class="nav-item px-2"><a class="btn btn-danger" th:href="@{/logout}">Logout</a></li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+<section class="page-section">
+    <div class="container">
+        <div class="card shadow-sm mb-5">
+            <div class="card-header">
+                <h2 class="mb-0">Book a Pickup</h2>
+            </div>
+            <div class="card-body">
+
+
+                <form th:action="@{/bookings/create/{userId}(userId=${userId})}" method="post">
+
+
+                    <div class="mb-3">
+                        <label for="address" class="form-label">Address:</label>
+                        <input type="text" name="address" id="address" class="form-control" required>
+                    </div>
+
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="pickupDate" class="form-label">Pickup Date:</label>
+                            <input type="date" name="pickupDate" id="pickupDate" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="pickupTime" class="form-label">Pickup Time:</label>
+                            <input type="time" name="pickupTime" id="pickupTime" class="form-control" required>
+                        </div>
+                    </div>
+
+
+                    <div class="mb-3">
+                        <label for="wasteType" class="form-label">Waste Type (comma separated):</label>
+                        <input type="text" name="wasteType" id="wasteType" class="form-control" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-success px-4">Book Pickup</button>
+
+                </form>
+
+
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<footer class="footer mt-auto text-center py-4">
+    <div class="container">
+        <p class="m-0">&copy; 2025 CycleUp</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
